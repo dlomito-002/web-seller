@@ -1,6 +1,7 @@
 /*
   Para agregar un producto: copia un objeto del array y cambia los valores.
-  Para quitarlo: borra su objeto del array.
+  Para marcarlo como vendido: agrega "vendido: true" a su objeto. Se muestra en gris, al final y sin botón de compra.
+  Para quitarlo por completo: borra su objeto del array.
   "images" acepta uno o varios archivos dentro de img/products/.
   "estado" solo puede ser: "Nuevo", "Muy buen estado", "Buen estado", "Uso normal".
 */
@@ -8,15 +9,15 @@
 const PRODUCTS = [
   {
     id: "funda-redmi-4-watch",
-    nombre: "Fundas Protectora y Correa para Redmi Watch 4",
+    nombre: "Funda protectora y correa para Redmi Watch 4",
     precioQ: 100,
     estado: "Buen estado",
-    descripcionCorta: "Fundas Protectora y Correa para Redmi Watch 4",
+    descripcionCorta: "Funda y correa para tu Redmi Watch 4, listas para usarse.",
     descripcionCompleta:
-      "Fundas Protectora y Correa para Redmi Watch 4 en buen estado, lista para usarse.",
+      "Funda protectora y correa para Redmi Watch 4, ambas en buen estado y listas para usarse.",
     especificaciones: ["Material de alta calidad", "Diseño ajustable", "Fácil instalación"],
-    accesorios: [""],
-    observaciones: "Escríbeme para conocer el detalle exacto de procesador y RAM.",
+    accesorios: ["1 funda protectora", "1 correa"],
+    observaciones: "Escríbeme si quieres más fotos o detalles.",
     images: ["img/products/funda-redmi-4-watch-1.jpg", "img/products/funda-redmi-4-watch-2.jpg"],
   },
   {
@@ -24,11 +25,11 @@ const PRODUCTS = [
     nombre: "PlayStation 4 Slim",
     precioQ: 1500,
     estado: "Muy buen estado",
-    descripcionCorta: "Consola de 500GB con dos controles, lista para jugar.",
+    descripcionCorta: "Consola de 500 GB con dos controles, lista para jugar.",
     descripcionCompleta:
       "PlayStation 4 en excelente funcionamiento, sin golpes ni fallas técnicas. Uso moderado, siempre en interiores y sobre superficie ventilada. Formateada y lista para configurarse desde cero.",
     especificaciones: [
-      "Almacenamiento: 500GB",
+      "Almacenamiento: 500 GB",
       "Incluye 2 controles inalámbricos",
       "Cable HDMI y cable de corriente originales",
     ],
@@ -43,75 +44,86 @@ const PRODUCTS = [
     estado: "Buen estado",
     descripcionCorta: "Expansor USB 3.0 de 7 puertos, ideal para laptop.",
     descripcionCompleta:
-      "Hub de transferencia de datos de alta velocidad USB 3.0 7 en 1, expansión multi puerto con conectores tipo C y USB-A, compatible con tabletas, opera a 5V, alimentado por USB",
-    especificaciones: ["Capacidad de Expansión: 7 puertos en 1 —— Permite conectar múltiples periféricos simultáneamente, como teclados, ratones, discos duros e impresoras, optimizando el espacio de trabajo","Conectividad Versátil: Conectores Type-C y USB-A —— Gracias a su diseño dual, es compatible con una amplia gama de dispositivos, desde laptops y tabletas hasta computadoras de escritorio y consolas de juegos","Velocidad de Datos: USB 3.0 de alta velocidad —— Facilita la transferencia rápida de archivos y datos, reduciendo los tiempos de espera al mover información entre dispositivos", "Alimentación y Diseño: Alimentado por USB (5V) —— Su funcionamiento sencillo mediante el puerto USB y su acabado metálico ofrecen una solución práctica y duradera para la expansión de puertos"],
-    accesorios: ["Cable integrado usb y usb tipo C"],
+      "Hub USB 3.0 de alta velocidad, 7 en 1, con conectores USB-C y USB-A. Es compatible con tabletas y se alimenta por USB (5 V).",
+    especificaciones: [
+      "7 puertos: conecta a la vez teclados, ratones, discos duros e impresoras",
+      "Conectores USB-C y USB-A: sirve para laptops, tabletas, computadoras de escritorio y consolas",
+      "USB 3.0: transferencia rápida de archivos y datos",
+      "Alimentación por USB (5 V) y acabado metálico",
+    ],
+    accesorios: ["Cable integrado con conectores USB-A y USB-C"],
     observaciones: "Uso ligero, funciona sin problema.",
     images: ["img/products/hub-usb-1.jpg"],
   },
   {
     id: "camara-web",
-    nombre: "Webcam Marca Argom Modelo ARG-WC-9145BK",
+    nombre: "Webcam Argom ARG-WC-9145BK",
     precioQ: 150,
     estado: "Muy buen estado",
     descripcionCorta: "Cámara web 1080p con micrófono integrado.",
     descripcionCompleta:
       "Cámara web usada solo para videollamadas de trabajo. Imagen nítida, buen desempeño con poca luz y micrófono integrado con buena captación.",
-    especificaciones: ["Resolución HD de hasta 1080p con compensación automática de exposición", "Micrófono dual incorporado con aislamiento de ruido", "3 modos de color LED con botón capacitivo táctil", "Cubierta de privacidad incorporada", "Tasa de velocidad: 30fps"],
+    especificaciones: [
+      "Resolución de hasta 1080p con compensación automática de exposición",
+      "Video a 30 fps",
+      "Micrófono dual incorporado con aislamiento de ruido",
+      "Luz LED con 3 modos de color y botón táctil",
+      "Cubierta de privacidad incorporada",
+    ],
     accesorios: ["Clip ajustable para monitor"],
     observaciones: "Con la caja original y en excelente estado funcional.",
     images: ["img/products/camara-web-1.jpg"],
   },
   {
     id: "God-of-War",
-    nombre: "God of War de PlayStation 4",
+    nombre: "God of War para PlayStation 4",
     precioQ: 200,
     estado: "Buen estado",
-    descripcionCorta: "Juego de disco es su caja.",
+    descripcionCorta: "Juego en disco, con su caja original.",
     descripcionCompleta:
       "El juego God of War en formato físico, en su caja original.",
-    especificaciones: ["Formato físico (disco)", "Compatibles con PS4 y PS4 Pro"],
+    especificaciones: ["Formato físico (disco)", "Compatible con PS4 y PS4 Pro"],
     accesorios: ["Caja original del juego"],
-    observaciones: "Escríbeme para conocer el estado exacto de títulos disponibles.",
+    observaciones: "Escríbeme para conocer el estado exacto del disco y la caja.",
     images: ["img/products/god-of-war-1.jpg"],
   },
   {
     id: "God-of-War-Ragnarok",
-    nombre: "God of War: Ragnarök de PlayStation 4",
+    nombre: "God of War: Ragnarök para PlayStation 4",
     precioQ: 400,
     estado: "Buen estado",
-    descripcionCorta: "Juego de disco es su caja.",
+    descripcionCorta: "Juego en disco, con su caja original.",
     descripcionCompleta:
       "El juego God of War: Ragnarök en formato físico, en su caja original.",
-    especificaciones: ["Formato físico (disco)", "Compatibles con PS4 y PS4 Pro"],
+    especificaciones: ["Formato físico (disco)", "Compatible con PS4 y PS4 Pro"],
     accesorios: ["Caja original del juego"],
-    observaciones: "Escríbeme para conocer el estado exacto de títulos disponibles.",
+    observaciones: "Escríbeme para conocer el estado exacto del disco y la caja.",
     images: ["img/products/god-of-war-ragnarok-1.jpg"],
   },
   {
     id: "uncharted4",
-    nombre: "Uncharted 4 de PlayStation 4",
+    nombre: "Uncharted 4 para PlayStation 4",
     precioQ: 150,
     estado: "Buen estado",
-    descripcionCorta: "Juego de disco es su caja.",
+    descripcionCorta: "Juego en disco, con su caja original.",
     descripcionCompleta:
       "El juego Uncharted 4 en formato físico, en su caja original.",
-    especificaciones: ["Formato físico (disco)", "Compatibles con PS4 y PS4 Pro"],
+    especificaciones: ["Formato físico (disco)", "Compatible con PS4 y PS4 Pro"],
     accesorios: ["Caja original del juego"],
-    observaciones: "Escríbeme para conocer el estado exacto de títulos disponibles.",
+    observaciones: "Escríbeme para conocer el estado exacto del disco y la caja.",
     images: ["img/products/uncharted4-1.jpg"],
   },
   {
     id: "spiderman",
-    nombre: "Spider-Man de PlayStation 4",
+    nombre: "Spider-Man para PlayStation 4",
     precioQ: 200,
     estado: "Buen estado",
-    descripcionCorta: "Juego de disco es su caja.",
+    descripcionCorta: "Juego en disco, con su caja original.",
     descripcionCompleta:
       "El juego Spider-Man en formato físico, en su caja original.",
-    especificaciones: ["Formato físico (disco)", "Compatibles con PS4 y PS4 Pro"],
+    especificaciones: ["Formato físico (disco)", "Compatible con PS4 y PS4 Pro"],
     accesorios: ["Caja original del juego"],
-    observaciones: "Escríbeme para conocer el estado exacto de títulos disponibles.",
+    observaciones: "Escríbeme para conocer el estado exacto del disco y la caja.",
     images: ["img/products/spiderman-1.jpg"],
   },
 ];

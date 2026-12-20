@@ -11,17 +11,29 @@ function placeholderFor(nombre) {
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 }
 
+function badgeText(product) {
+  return product.vendido ? "Vendido" : product.estado;
+}
+
+function availableFirst(products) {
+  return [...products.filter((p) => !p.vendido), ...products.filter((p) => p.vendido)];
+}
+
 function buildProductCard(product) {
   const card = document.createElement("article");
-  card.className = "product-card reveal";
+  card.className = `product-card reveal${product.vendido ? " product-card--sold" : ""}`;
   card.dataset.id = product.id;
   card.setAttribute("tabindex", "0");
   card.setAttribute("role", "button");
-  card.setAttribute("aria-label", `Ver detalle de ${product.nombre}`);
+  card.setAttribute("aria-label", `Ver detalle de ${product.nombre}${product.vendido ? " (vendido)" : ""}`);
+
+  const interestButton = product.vendido
+    ? ""
+    : `<button class="btn btn--primary btn--small" data-action="interesa" data-id="${product.id}">Me interesa</button>`;
 
   card.innerHTML = `
     <div class="product-card__media">
-      <span class="product-card__badge">${product.estado}</span>
+      <span class="product-card__badge">${badgeText(product)}</span>
       <img src="${product.images[0]}" alt="${product.nombre}" loading="lazy"
            onerror="this.onerror=null;this.src='${placeholderFor(product.nombre)}'">
     </div>
@@ -30,7 +42,7 @@ function buildProductCard(product) {
       <p class="product-card__desc">${product.descripcionCorta}</p>
       <div class="product-card__footer">
         <span class="product-card__price">${money(product.precioQ)}</span>
-        <button class="btn btn--primary btn--small" data-action="interesa" data-id="${product.id}">Me interesa</button>
+        ${interestButton}
       </div>
     </div>
   `;
@@ -41,7 +53,7 @@ function buildProductCard(product) {
 function renderProducts() {
   const grid = document.getElementById("product-grid");
   grid.innerHTML = "";
-  PRODUCTS.forEach((product) => grid.appendChild(buildProductCard(product)));
+  availableFirst(PRODUCTS).forEach((product) => grid.appendChild(buildProductCard(product)));
 }
 
 function buildModalContent(product) {
@@ -55,11 +67,15 @@ function buildModalContent(product) {
   const specs = product.especificaciones.map((item) => `<li>${item}</li>`).join("");
   const accesorios = product.accesorios.map((item) => `<li>${item}</li>`).join("");
   const whatsappMsg = encodeURIComponent(`Hola, me interesa "${product.nombre}" que vi en tu catálogo.`);
+  const callToAction = product.vendido
+    ? `<p class="modal-detail__sold">Este artículo ya se vendió.</p>`
+    : `<a class="btn btn--primary modal-detail__cta" target="_blank" rel="noopener"
+         href="https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMsg}">Me interesa, escribir por WhatsApp</a>`;
 
   return `
     <div class="modal-detail__gallery">${gallery}</div>
     <div class="modal-detail__body">
-      <span class="modal-detail__badge">${product.estado}</span>
+      <span class="modal-detail__badge">${badgeText(product)}</span>
       <h2 class="modal-detail__title" id="modal-title">${product.nombre}</h2>
       <p class="modal-detail__price">${money(product.precioQ)}</p>
       <p class="modal-detail__desc">${product.descripcionCompleta}</p>
@@ -79,8 +95,7 @@ function buildModalContent(product) {
         <p class="modal-detail__note">${product.observaciones}</p>
       </div>
 
-      <a class="btn btn--primary modal-detail__cta" target="_blank" rel="noopener"
-         href="https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMsg}">Me interesa, escribir por WhatsApp</a>
+      ${callToAction}
     </div>
   `;
 }
